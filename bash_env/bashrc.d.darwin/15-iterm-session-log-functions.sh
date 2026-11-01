@@ -30,8 +30,11 @@
 #    terminal_log clean-all   # Clean all root log files    
 #    terminal_log list        # List recent logs and archived folders
 #
-# Suggested crontab entry archive amd cxompress any big logs every month at 2am on the 1st:
-# 0 2 1 * * /bin/bash -c "source ~/.bashrc && terminal_log archive && terminal_log compress" >> ~/.terminal_logs/cron_maintenance.log 2>&1#
+# Suggested crontab (source the function file directly — ~/.bash_profile exits when non-interactive):
+# 0 2 1 * * $HOME/bin/terminal-log-maintenance >> $HOME/.terminal_logs/cron_maintenance.log 2>&1
+#
+# Or inline:
+# 0 2 1 * * /bin/bash -c 'source "$HOME/.bashrc.d/15-iterm-session-log-functions.sh" && terminal_log archive && terminal_log compress' >> "$HOME/.terminal_logs/cron_maintenance.log" 2>&1
 # 
 # Note: This script is designed for macOS with iTerm2 and assumes the presence of certain utilities 
 # like `rg` (ripgrep) and `code` (VS Code CLI). Adjust paths and commands as necessary for your environment.
