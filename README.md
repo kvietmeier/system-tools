@@ -1,15 +1,15 @@
 # system-tools
 
-Quick-drop utilities and shell/PowerShell environment for laptops and lab hosts.
-Thin bootstrap helpers only — not a substitute for Ansible (fleet config) or `cloud-tools` (cloud procedures).
+- Utilities and shell/PowerShell environment for laptops and lab hosts.
+- Post install bootstrap scripts — not a substitute for Ansible or `cloud-init`.
 
 ## What's here
 
 | Path | Purpose |
 |------|---------|
-| `bash_env/` | Modular Bash env (`bashrc.d.darwin` / `bashrc.d.linux`), helpers, lab VM drop-in bashrcs |
+| `bash_env/` | Modular Bash env (`bashrc.d.darwin` / `bashrc.d.linux`) and lab VM drop-in bashrcs |
 | `powershell/` | Profile, Windows/WSL workstation setup, AD helpers. Cloud PS lives in `cloud-tools` |
-| `*.sh` (repo root) | One-shot host helpers: users, hosts file, initial config, WSL XDG, etc. |
+| `*.sh` (repo root) | One-shot scripts: users, hosts file, initial config, WSL XDG, etc. |
 
 More detail for the Bash stack: [`bash_env/README.md`](bash_env/README.md).
 
@@ -84,7 +84,7 @@ fi
 ### General utilities
 
 * Homebrew paths (`/opt/homebrew`) and GNU `coreutils` (`gls`, `gdircolors`)
-* Environment tag: macOS `[Local]` or AWS / GCP / Azure VM
+* Environment tag: macOS `[Local]` or AWS/GCP/Azure VM
 * `myip` / `get_my_ip` — public IP via ipinfo.io → `$MYIP`
 
 ### Session & terminal logging
@@ -94,24 +94,24 @@ fi
 
 ### Isolated browsers
 
-Separate Chrome/Edge profiles (personal + ephemeral). Shareable write-up: [`docs/browser-isolation.md`](docs/browser-isolation.md).
+Separate Chrome/Edge profiles (personal + ephemeral).
 
-* macOS (`bashrc.d`): `pedge` / `pchrome` — dedicated personal profiles; `chrome_isol` / `edge_isol` — ephemeral TEMP profiles (background launch, purge on exit)
-* Windows (`powershell/Profile/BrowserFunctions.ps1`): same aliases — personal under `%LOCALAPPDATA%`, ephemeral under `%TEMP%` with detached cleanup waiter
+- macOS (`bashrc.d`): `pedge`/`pchrome` - dedicated personal profiles; `chrome_isol`/`edge_isol` - ephemeral TEMP profiles (background launch, purge on exit)
+- Windows (`powershell/Profile/BrowserFunctions.ps1`): same aliases - personal under `%LOCALAPPDATA%`, ephemeral under `%TEMP%` with detached cleanup daemon.
 
 ### Multi-cloud auth & ops
 
-* `gcplogin` / `gcplogout` — ADC, project, SA impersonation
-* `gcplabvms <start|stop|resume|list>` — lab/gateway VM batches
-* `gcporphan` — orphaned routes
-* `awslogin <profile_or_shortcut>` — AWS SSO
-* `awswho` / `awspurge` — identity / cache cleanup
-* `azlogin`, `azvms`, `azvnets`, `azsubnets`, `azdisks`
-* `cloudauth` — one-shot Azure / GCP / AWS identity check
+- `gcplogin`/`gcplogout` — ADC, project, SA impersonation
+- `gcplabvms <start|stop|resume|list>` — lab/gateway VM batches
+- `gcporphan` — orphaned routes
+- `awslogin <profile_or_shortcut>` — AWS SSO
+- `awswho`/`awspurge` — identity/cache cleanup
+- `azlogin`, `azvms`, `azvnets`, `azsubnets`, `azdisks`
+- `cloudauth` — one-shot Azure/GCP/AWS identity check
 
 ### Terraform helpers
 
-* `tfapply` / `tfplan` / `tfdestroy` — auto `-var-file` for `*.tfvars`
-* `tfclean` — purge `.terraform` / state and re-init
-* `tf_all` — common output helpers (mgmt URLs, IPs)
-* `cleantform_state [dir]` — recursive state / `.terraform` clean
+- `tfapply`/`tfplan`/`tfdestroy` — auto `-var-file` for `*.tfvars`
+- `tfclean` — purge `.terraform`/state and re-init
+- `tf_all` — common output helpers (mgmt URLs, IPs)
+- `cleantform_state [dir]` — recursive state/`.terraform` clean
