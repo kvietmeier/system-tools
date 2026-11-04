@@ -71,3 +71,7 @@ bash_environment.sh
 *.vhdx
 *.vhd
 *.zip
+
+# Cursor local agent rules/settings — keep out of the public tree
+.cursor/
+
