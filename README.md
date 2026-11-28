@@ -94,9 +94,9 @@ fi
 
 ### Isolated browsers
 
-Separate Chrome/Edge profiles (personal + ephemeral).
+Separate Chrome/Edge/Vivaldi profiles (personal + ephemeral).
 
-- macOS (`bashrc.d`): `pedge`/`pchrome` - dedicated personal profiles; `chrome_isol`/`edge_isol` - ephemeral TEMP profiles (background launch, purge on exit)
+- macOS (`bashrc.d`): `pedge`/`pchrome`/`pvivaldi` - dedicated personal profiles; `chrome_isol`/`edge_isol`/`vivaldi_isol` - ephemeral TEMP profiles (background launch, purge on exit)
 - Windows (`powershell/Profile/BrowserFunctions.ps1`): same aliases - personal under `%LOCALAPPDATA%`, ephemeral under `%TEMP%` with detached cleanup daemon.
 
 ### Multi-cloud auth & ops

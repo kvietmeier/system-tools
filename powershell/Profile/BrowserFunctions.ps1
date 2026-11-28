@@ -4,8 +4,8 @@
   Created By: Karl Vietmeier
 
   Purpose:
-    Isolated Chrome / Edge workspaces (Windows), mirroring bash chrome_isol / edge_isol
-    and pchrome / pedge:
+    Isolated Chrome / Edge / Vivaldi workspaces (Windows), mirroring bash
+    chrome_isol / edge_isol / vivaldi_isol and pchrome / pedge / pvivaldi:
 
       * Personal profiles under LOCALAPPDATA (durable, air-gapped from default profile)
       * Ephemeral profiles under TEMP; nuked when that browser process exits
@@ -16,7 +16,7 @@
 function Get-BrowserExecutable {
     param(
         [Parameter(Mandatory)]
-        [ValidateSet('Chrome', 'Edge')]
+        [ValidateSet('Chrome', 'Edge', 'Vivaldi')]
         [string]$Browser
     )
 
@@ -33,6 +33,13 @@ function Get-BrowserExecutable {
                 (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'),
                 (Join-Path ${env:ProgramFiles} 'Microsoft\Edge\Application\msedge.exe'),
                 (Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\Application\msedge.exe')
+            )
+        }
+        'Vivaldi' {
+            @(
+                (Join-Path ${env:ProgramFiles} 'Vivaldi\Application\vivaldi.exe'),
+                (Join-Path ${env:ProgramFiles(x86)} 'Vivaldi\Application\vivaldi.exe'),
+                (Join-Path $env:LOCALAPPDATA 'Vivaldi\Application\vivaldi.exe')
             )
         }
     }
@@ -115,6 +122,27 @@ function personal_edge_workspace {
 }
 Set-Alias pedge personal_edge_workspace
 
+function personal_vivaldi_workspace {
+    $profileDir = Join-Path $env:LOCALAPPDATA 'personal_vivaldi_profile'
+    if (-not (Test-Path -LiteralPath $profileDir)) {
+        Write-Host 'Initializing air-gapped personal Vivaldi environment...'
+        New-Item -ItemType Directory -Path $profileDir -Force | Out-Null
+    }
+
+    $vivaldi = Get-BrowserExecutable -Browser Vivaldi
+    if (-not $vivaldi) {
+        Write-Error 'Vivaldi executable not found.'
+        return
+    }
+
+    Start-Process -FilePath $vivaldi -ArgumentList @(
+        "--user-data-dir=$profileDir",
+        '--process-per-site',
+        '--no-first-run'
+    )
+}
+Set-Alias pvivaldi personal_vivaldi_workspace
+
 function test_workspace_chrome {
     param(
         [Parameter(Position = 0)]
@@ -192,3 +220,41 @@ function test_workspace_edge {
     Write-Host '[+] Edge launched in background (cleanup on exit).'
 }
 Set-Alias edge_isol test_workspace_edge
+
+function test_workspace_vivaldi {
+    param(
+        [Parameter(Position = 0)]
+        [string]$Url = 'about:blank'
+    )
+
+    $vivaldi = Get-BrowserExecutable -Browser Vivaldi
+    if (-not $vivaldi) {
+        Write-Error 'Vivaldi executable not found.'
+        return
+    }
+
+    $tmpDir = Join-Path $env:TEMP ("vivaldi_ephemeral_{0}" -f ([guid]::NewGuid().ToString('N').Substring(0, 12)))
+    try {
+        New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+    }
+    catch {
+        Write-Error "[-] Failed to allocate temporary profile directory: $($_.Exception.Message)"
+        return
+    }
+
+    Write-Host '[+] Initializing pristine, throwaway Vivaldi test environment...'
+    Write-Host "[+] Profile Path: $tmpDir"
+
+    $proc = Start-Process -FilePath $vivaldi -PassThru -ArgumentList @(
+        "--user-data-dir=$tmpDir",
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-sync',
+        '--process-per-site',
+        $Url
+    )
+
+    Start-BrowserCleanupWaiter -ProcessId $proc.Id -ProfileDir $tmpDir
+    Write-Host '[+] Vivaldi launched in background (cleanup on exit).'
+}
+Set-Alias vivaldi_isol test_workspace_vivaldi

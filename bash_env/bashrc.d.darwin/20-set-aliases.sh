@@ -81,8 +81,10 @@ load_aliases() {
     # Browser Functions
     alias pedge="personal_edge_workspace"
     alias pchrome="personal_chrome_workspace"
+    alias pvivaldi="personal_vivaldi_workspace"
     alias chrome_isol="test_workspace_chrome"
     alias edge_isol="test_workspace_edge"
+    alias vivaldi_isol="test_workspace_vivaldi"
 
  
     # --- Include user-defined aliases if present

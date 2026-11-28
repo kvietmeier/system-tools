@@ -1,6 +1,6 @@
 # Isolated browser instances
 
-Launch Chrome or Edge in a **separate profile** so cookies, SSO sessions, and extensions do not bleed into your default browser — useful when you juggle work IdP, customer consoles, and personal accounts on the same laptop.
+Launch Chrome, Edge, or Vivaldi in a **separate profile** so cookies, SSO sessions, and extensions do not bleed into your default browser — useful when you juggle work IdP, customer consoles, and personal accounts on the same laptop.
 
 Same aliases on **macOS (Bash)** and **Windows (PowerShell)**.
 
@@ -21,19 +21,21 @@ You can also copy just those files into your own shell/profile setup — you do 
 
 | Alias | What it does |
 |-------|----------------|
-| `pchrome` / `pedge` | Durable **personal** profile — stays on disk, air-gapped from the default browser profile |
-| `chrome_isol` / `edge_isol` | **Ephemeral** profile in TEMP — wiped when that browser window exits |
+| `pchrome` / `pedge` / `pvivaldi` | Durable **personal** profile — stays on disk, air-gapped from the default browser profile |
+| `chrome_isol` / `edge_isol` / `vivaldi_isol` | **Ephemeral** profile in TEMP — wiped when that browser window exits |
 
 Optional URL for ephemeral launches (defaults to `about:blank`):
 
 ```bash
 chrome_isol https://console.example.com
 edge_isol https://portal.azure.com
+vivaldi_isol https://console.example.com
 ```
 
 ```powershell
 chrome_isol https://console.example.com
 edge_isol https://portal.azure.com
+vivaldi_isol https://console.example.com
 ```
 
 ---
@@ -53,8 +55,10 @@ Requires the Darwin bash env from this repo (`~/.bashrc.d/` sourcing `03-utility
 ```bash
 pchrome          # personal Chrome
 pedge            # personal Edge
+pvivaldi         # personal Vivaldi
 chrome_isol      # throwaway Chrome (cleanup on exit)
 edge_isol        # throwaway Edge (cleanup on exit)
+vivaldi_isol     # throwaway Vivaldi (cleanup on exit)
 ```
 
 **Profile locations**
@@ -63,6 +67,7 @@ edge_isol        # throwaway Edge (cleanup on exit)
 |------|------|
 | Personal Chrome | `~/.config/personal_chrome_profile` |
 | Personal Edge | `~/.config/personal_edge_profile` |
+| Personal Vivaldi | `~/.config/personal_vivaldi_profile` |
 | Ephemeral | `mktemp` under `/var/folders/…` (removed when the process exits) |
 
 Source: [`bash_env/bashrc.d.darwin/03-utility-functions.sh`](../bash_env/bashrc.d.darwin/03-utility-functions.sh)
@@ -74,8 +79,10 @@ Dot-source or load via the PowerShell profile (`BrowserFunctions.ps1` is listed 
 ```powershell
 pchrome
 pedge
+pvivaldi
 chrome_isol
 edge_isol
+vivaldi_isol
 ```
 
 **Profile locations**
@@ -84,7 +91,8 @@ edge_isol
 |------|------|
 | Personal Chrome | `%LOCALAPPDATA%\personal_chrome_profile` |
 | Personal Edge | `%LOCALAPPDATA%\personal_edge_profile` |
-| Ephemeral | `%TEMP%\chrome_ephemeral_*` / `edge_ephemeral_*` (removed by a detached waiter when the process exits) |
+| Personal Vivaldi | `%LOCALAPPDATA%\personal_vivaldi_profile` |
+| Ephemeral | `%TEMP%\chrome_ephemeral_*` / `edge_ephemeral_*` / `vivaldi_ephemeral_*` (removed by a detached waiter when the process exits) |
 
 Source: [`powershell/Profile/BrowserFunctions.ps1`](../powershell/Profile/BrowserFunctions.ps1)
 

@@ -132,6 +132,24 @@ personal_chrome_workspace() {
 }
 
 # ==============================================================================
+# Vivaldi
+# ==============================================================================
+personal_vivaldi_workspace() {
+    local vivaldi_profile_dir="${HOME}/.config/personal_vivaldi_profile"
+
+    if [[ ! -d "${vivaldi_profile_dir}" ]]; then
+        echo "Initializing air-gapped personal Vivaldi environment..."
+        mkdir -p "${vivaldi_profile_dir}"
+    fi
+
+    # Launch Vivaldi with a physically isolated user-data directory.
+    open -na "Vivaldi" --args \
+        --user-data-dir="${vivaldi_profile_dir}" \
+        --process-per-site \
+        --no-first-run
+}
+
+# ==============================================================================
 # Ephemeral Browser Testing Workspaces (Automated Teardown)
 #
 # To execute a single-use testing browser on macOS, construct a 
@@ -200,6 +218,33 @@ test_workspace_edge() {
     ) &
     disown $!
     echo "[+] Edge launched in background (cleanup on exit)."
+}
+
+# Generic throwaway Vivaldi instance
+test_workspace_vivaldi() {
+    local target_url="${1:-about:blank}"
+    local tmp_dir
+
+    tmp_dir=$(mktemp -d -t "vivaldi_ephemeral_XXXXXX") || {
+        echo "[-] Failed to allocate temporary profile directory." >&2
+        return 1
+    }
+
+    echo "[+] Initializing pristine, throwaway Vivaldi test environment..."
+    echo "[+] Profile Path: ${tmp_dir}"
+
+    (
+        "/Applications/Vivaldi.app/Contents/MacOS/Vivaldi" \
+            --user-data-dir="${tmp_dir}" \
+            --no-first-run \
+            --no-default-browser-check \
+            --disable-sync \
+            --process-per-site \
+            "${target_url}" &>/dev/null
+        rm -rf "${tmp_dir}"
+    ) &
+    disown $!
+    echo "[+] Vivaldi launched in background (cleanup on exit)."
 }
 
 

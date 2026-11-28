@@ -17,7 +17,7 @@ Some features:
 Files:  
 
 - AzureFunctions.ps1
-- BrowserFunctions.ps1 — `pchrome` / `pedge` / `chrome_isol` / `edge_isol`
+- BrowserFunctions.ps1 — `pchrome` / `pedge` / `pvivaldi` / `chrome_isol` / `edge_isol` / `vivaldi_isol`
 - CommandAliases.ps1
 - GCPFunctions.ps1
 - K8SAndGit.ps1
