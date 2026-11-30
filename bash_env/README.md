@@ -15,7 +15,11 @@ Personal Bash environment for WSL, Linux, and macOS (Apple Silicon) DevOps works
   user@host [Local] :~$
   ```
 
-**Private env file:** copy `common/bash_environment.example` → `~/.bash_environment.sh` and fill locally. The real file is gitignored. Do **not** run a blind `./update_repo.sh --all` into public GitHub — it skips `05-vastcloud-functions.sh`, but live `~/.bashrc.d` can still contain Polaris sync / org SSO names that need a manual scrub.
+**Private env file:** copy `common/bash_environment.example` → `~/.bash_environment.sh` and fill locally. The real file is gitignored.
+
+**Publishing / `update_repo.sh`:** default syncs `~/.bashrc.d` → `bashrc.d.darwin` or `bashrc.d.linux`; `--all` also refreshes `common/` and writes a scrubbed `bash_environment.example`. It **skips** `05-vastcloud-functions.sh`. Still review diffs before commit: strip Polaris/`vastcloud` sync, real SSO profile names, and lab IPs (public GitHub vs internal GitLab split).
+
+**Darwin GCP:** `gcplogin` uses user login + plain ADC (no SA impersonation). Lima helpers include `lima-docker` / `lima-docker-stop`.
 
 **Which installer?** These scripts are not interchangeable. Full chooser (bench VM vs Lima comfort vs cloud CLIs vs laptop dotfiles): [root README → Which bootstrap?](../README.md#which-bootstrap).
 
@@ -23,7 +27,7 @@ Personal Bash environment for WSL, Linux, and macOS (Apple Silicon) DevOps works
 |------|-----|
 | Lean Lima / demo packages | `install_lab_base_universal.sh` |
 | Cloud CLIs (az/aws/gcloud/tf) | `install_cloud_sdks_universal.sh` |
-| fio / iperf / elbencho / sockperf bench host | repo-root `initial_system_configuration.sh` (not under `bash_env/`) |
+| fio / iperf / elbencho / sockperf bench host | repo-root `initial_system_configuration.sh [--proxmox]` (not under `bash_env/`) |
 | Dotfiles into `$HOME` | `rehydrate_repo.sh` / copy `bashrc.d.*` |
 
 **Lab VM drop-in:** `server_bashrc_files/bashrc_lab_server.sh` — lean `~/.bashrc` (cloud-tagged prompt, vi mode, shared history, common aliases) without the full laptop stack. `[ProxVM]` comes from `/etc/lab-env-tag` or QEMU/KVM detection.

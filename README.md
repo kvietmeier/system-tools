@@ -34,7 +34,14 @@ These are **different jobs**, not duplicates. Soft overlap only at “install so
 - Lima / light demo → `./bash_env/install_lab_base_universal.sh` (add cloud SDKs only if the demo needs them)
 - Day-to-day Mac/WSL → `bashrc.d.*`, not `initial_system_configuration.sh`
 
-`--proxmox` / QEMU setup writes `/etc/lab-env-tag` so the prompt shows `[ProxVM]` (guests cannot tell Proxmox from other KVM).
+### Bench bootstrap notes (`initial_system_configuration.sh`)
+
+- **Idempotent source builds:** skips tools that already have `/root/git/<name>/.build_success`; failed builds delete the tree so a re-run retries.
+- **Proxmox / QEMU:** auto-detects `qemu`/`kvm`, or pass `--proxmox` / `PROXMOX=1` when detection is wrong. Installs/enables `qemu-guest-agent` and writes `/etc/lab-env-tag` → prompt `[ProxVM]` (guests cannot tell Proxmox from other KVM).
+- **Rocky / RHEL elbencho:** needs `rpm-build` (+ `libarchive`); builds with `S3_SUPPORT=1 S3_AWSCRT=1`. Do **not** export `OPENSSL_LIBRARIES=/usr/lib64` — that breaks AWS CRT cmake (`OpenSSL::Crypto` include path `/include`).
+- **Chrony:** full rewrite each run (safe to re-run). Log: `/tmp/compiletools-out.log`.
+
+Related multi-cloud cloud-init path (separate repo): `Terraform/scripts/cloud-init/lab_bootstrap.sh` — keep elbencho/OpenSSL behaviour in sync if you change this script.
 
 ---
 
