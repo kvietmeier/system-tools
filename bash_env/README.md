@@ -11,10 +11,20 @@ Personal Bash environment for WSL, Linux, and macOS (Apple Silicon) DevOps works
   ```shell
   user@host [WSL] :~$
   user@host [GCP] :~$
+  user@host [ProxVM] :~$
   user@host [Local] :~$
   ```
 
-**Lab VM drop-in:** `server_bashrc_files/bashrc_lab_server.sh` — lean `~/.bashrc` (cloud-tagged prompt, vi mode, shared history, common aliases) without the full laptop stack.
+**Which installer?** These scripts are not interchangeable. Full chooser (bench VM vs Lima comfort vs cloud CLIs vs laptop dotfiles): [root README → Which bootstrap?](../README.md#which-bootstrap).
+
+| Want | Use |
+|------|-----|
+| Lean Lima / demo packages | `install_lab_base_universal.sh` |
+| Cloud CLIs (az/aws/gcloud/tf) | `install_cloud_sdks_universal.sh` |
+| fio / iperf / elbencho / sockperf bench host | repo-root `initial_system_configuration.sh` (not under `bash_env/`) |
+| Dotfiles into `$HOME` | `rehydrate_repo.sh` / copy `bashrc.d.*` |
+
+**Lab VM drop-in:** `server_bashrc_files/bashrc_lab_server.sh` — lean `~/.bashrc` (cloud-tagged prompt, vi mode, shared history, common aliases) without the full laptop stack. `[ProxVM]` comes from `/etc/lab-env-tag` or QEMU/KVM detection.
 
 ```shell
 # On the VM:
