@@ -23,12 +23,12 @@ Personal Bash environment for WSL, Linux, and macOS (Apple Silicon) DevOps works
 
 **Which installer?** These scripts are not interchangeable. Full chooser (bench VM vs Lima comfort vs cloud CLIs vs laptop dotfiles): [root README → Which bootstrap?](../README.md#which-bootstrap).
 
-| Want | Use |
+| Want | Use (repo root unless noted) |
 |------|-----|
-| Lean Lima / demo packages | `install_lab_base_universal.sh` |
-| Cloud CLIs (az/aws/gcloud/tf) | `install_cloud_sdks_universal.sh` |
-| fio / iperf / elbencho / sockperf bench host | repo-root `initial_system_configuration.sh [--proxmox]` (not under `bash_env/`) |
-| Dotfiles into `$HOME` | `rehydrate_repo.sh` / copy `bashrc.d.*` |
+| Lean Lima / demo packages | `../install_lab_base_universal.sh` |
+| Cloud CLIs (az/aws/gcloud/tf) | `../install_cloud_sdks_universal.sh` |
+| fio / iperf / elbencho / sockperf bench host | `../initial_system_configuration.sh [--proxmox]` |
+| Dotfiles into `$HOME` | `rehydrate_repo.sh` / copy `bashrc.d.*` (this dir) |
 
 **Lab VM drop-in:** `server_bashrc_files/bashrc_lab_server.sh` — lean `~/.bashrc` (cloud-tagged prompt, vi mode, shared history, common aliases) without the full laptop stack. `[ProxVM]` comes from `/etc/lab-env-tag` or QEMU/KVM detection.
 
@@ -51,18 +51,19 @@ cp bashrc_lab_server.sh ~/.bashrc && source ~/.bashrc
 
 **Durable Linux lab-demo boxes** (minimal comfort, not the Mac day-to-day stack):
 
-1. `install_lab_base_universal.sh` — vim, git, python3/pip, asciinema, tree, jq, tmux, etc.
-2. `bashrc_lab_server.sh` — lean interactive shell only
-3. Optional: `install_cloud_sdks_universal.sh` when a demo needs AWS/GCP/Azure/TF
+1. Repo-root `install_lab_base_universal.sh` — vim, git, python3/pip, asciinema, tree, jq, tmux, etc.
+2. `server_bashrc_files/bashrc_lab_server.sh` — lean interactive shell only
+3. Optional: repo-root `install_cloud_sdks_universal.sh` when a demo needs AWS/GCP/Azure/TF
 4. Do **not** run full `rehydrate_repo.sh` / `bashrc.d.*` into Lima unless you want the laptop suite
 5. iTerm2 Dynamic Profiles: `iterm2/lima-vms.json` → `~/Library/Application Support/iTerm2/DynamicProfiles/`
 
 ```shell
+# from repo root
 cp bash_env/iterm2/lima-vms.json \
   ~/Library/Application\ Support/iTerm2/DynamicProfiles/lima-vms.json
 
 ./install_lab_base_universal.sh --verbose \
-  --dotfiles ./common \
+  --dotfiles ./bash_env/common \
   --configure-git
 ```
 
@@ -96,13 +97,17 @@ Suggested: keep Bash modules as source of truth for cloud functions; thin `~/.zs
 ---
 
 ```text
+# Repo root (installers live here)
+install_lab_base_universal.sh
+install_cloud_sdks_universal.sh
+initial_system_configuration.sh
+
 bash_env/
 │
 ├─ common/               # Shared dotfiles (bashrc, aliases, vimrc, tmux, gitconfig templates)
-├─ install_*.sh          # Lab base + cloud SDK bootstrap
-├─ update_repo.sh        # Optional helper scripts (see script headers)
+├─ update_repo.sh        # Sync ~/.bashrc.d into this tree (scrub before publish)
 ├─ rehydrate_repo.sh
-├─ git_setup.sh / git_clone.sh / git_sync.sh
+├─ git_setup.sh / git_clone.sh / git_sync.sh   # under common/
 │
 ├─ server_bashrc_files/  # Drop-in ~/.bashrc for cloud/lab VMs
 ├─ ssh/                  # SSH client config templates

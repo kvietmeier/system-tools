@@ -9,7 +9,7 @@
 |------|---------|
 | `bash_env/` | Modular Bash env (`bashrc.d.darwin` / `bashrc.d.linux`) and lab VM drop-in bashrcs |
 | `powershell/` | Profile, Windows/WSL workstation setup, AD helpers. Cloud PS lives in `cloud-tools` |
-| `*.sh` (repo root) | One-shot scripts: users, hosts file, initial config, WSL XDG, etc. |
+| `*.sh` (repo root) | Installers + one-shots: lab base, cloud SDKs, bench bootstrap, users, WSL XDG, etc. |
 
 More detail for the Bash stack: [`bash_env/README.md`](bash_env/README.md).
 
@@ -20,9 +20,9 @@ These are **different jobs**, not duplicates. Soft overlap only at “install so
 | Scenario | Script | What it does |
 |----------|--------|--------------|
 | Proxmox / Rocky / Ubuntu **bench client** (fio, iperf, elbencho, sockperf, labuser, chrony, guest agent) | `initial_system_configuration.sh [--proxmox]` | Heavy perf bootstrap |
-| Lima / demo VM **comfort only** (vim, git, tmux, jq, …) | `bash_env/install_lab_base_universal.sh` | Lean base; **no** compile suite |
-| Need **az / aws / gcloud / terraform** | `bash_env/install_cloud_sdks_universal.sh` | Cloud CLIs (after lab base or on a laptop) |
-| Laptop / WSL personal Bash stack | `bashrc.d.*` (+ optional `bash_env/rehydrate_repo.sh`) | Dotfiles / helpers, not OS bootstrap |
+| Lima / demo VM **comfort only** (vim, git, tmux, jq, …) | `install_lab_base_universal.sh` | Lean base; **no** compile suite |
+| Need **az / aws / gcloud / terraform** | `install_cloud_sdks_universal.sh` | Cloud CLIs (after lab base or on a laptop) |
+| Laptop / WSL personal Bash stack | `bash_env/bashrc.d.*` (+ optional `bash_env/rehydrate_repo.sh`) | Dotfiles / helpers, not OS bootstrap |
 | Lab VM lean prompt only | `bash_env/server_bashrc_files/bashrc_lab_server.sh` | Drop-in `~/.bashrc`, not an installer |
 | WSL browser auth | `wsl_xdg_setup.sh` | `xdg-open` → Windows browser |
 | Multi lab accounts on a bastion | `add_labusers.sh` | Users/keys, not packages |
@@ -31,8 +31,8 @@ These are **different jobs**, not duplicates. Soft overlap only at “install so
 **Rule of thumb**
 
 - Proxmox Rocky bench box → `sudo ./initial_system_configuration.sh --proxmox`
-- Lima / light demo → `./bash_env/install_lab_base_universal.sh` (add cloud SDKs only if the demo needs them)
-- Day-to-day Mac/WSL → `bashrc.d.*`, not `initial_system_configuration.sh`
+- Lima / light demo → `./install_lab_base_universal.sh` (add cloud SDKs only if the demo needs them)
+- Day-to-day Mac/WSL → `bash_env/bashrc.d.*`, not `initial_system_configuration.sh`
 
 ### Bench bootstrap notes (`initial_system_configuration.sh`)
 
