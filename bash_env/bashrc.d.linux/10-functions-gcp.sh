@@ -271,7 +271,7 @@ gcp_remove_ips() {
 
   if [[ -z "$FILTER" || -z "$REGION" ]]; then
     echo "Usage: gcleanips <name-filter> <region>"
-    echo "Example: gcleanips polaris us-central1"
+    echo "Example: gcleanips lab us-central1"
     return 1
   fi
 

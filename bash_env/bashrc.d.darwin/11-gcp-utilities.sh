@@ -156,17 +156,17 @@ gcp_manage_client_vms() {
     local FILTER_STRING=""
 
     if [[ "$TYPE" == "gateway" ]]; then
-        FILTER_STRING="name:voc-gateway*"
-        ALL_VMS=("voc-gateway" "voc-gateway2" "voc-gateway3" "voc-gateway4" "voc-gateway5" \
-                 "voc-gateway6" "voc-gateway7" "voc-gateway8" "voc-gateway9" "voc-gateway10" \
-                 "voc-gateway11" "voc-gateway12" "voc-gateway13" "voc-gateway14" "voc-gateway15" \
-                 "voc-gateway16" "voc-gateway17" "voc-gateway18" "voc-gateway19" "voc-gateway20")
+        FILTER_STRING="name:lab-gateway*"
+        ALL_VMS=("lab-gateway" "lab-gateway2" "lab-gateway3" "lab-gateway4" "lab-gateway5" \
+                 "lab-gateway6" "lab-gateway7" "lab-gateway8" "lab-gateway9" "lab-gateway10" \
+                 "lab-gateway11" "lab-gateway12" "lab-gateway13" "lab-gateway14" "lab-gateway15" \
+                 "lab-gateway16" "lab-gateway17" "lab-gateway18" "lab-gateway19" "lab-gateway20")
     else
-        FILTER_STRING="name:labgroup*"
-        ALL_VMS=("labgroup01" "labgroup02" "labgroup03" "labgroup04" "labgroup05" \
-                 "labgroup06" "labgroup07" "labgroup08" "labgroup09" "labgroup10" \
-                 "labgroup11" "labgroup12" "labgroup13" "labgroup14" "labgroup15" \
-                 "labgroup16" "labgroup17" "labgroup18" "labgroup19" "labgroup20")
+        FILTER_STRING="name:lab-client*"
+        ALL_VMS=("lab-client01" "lab-client02" "lab-client03" "lab-client04" "lab-client05" \
+                 "lab-client06" "lab-client07" "lab-client08" "lab-client09" "lab-client10" \
+                 "lab-client11" "lab-client12" "lab-client13" "lab-client14" "lab-client15" \
+                 "lab-client16" "lab-client17" "lab-client18" "lab-client19" "lab-client20")
     fi
 
     # Slice array footprint if a count ceiling is explicitly specified
@@ -382,7 +382,7 @@ gcp_remove_ips() {
 
   if [[ -z "$FILTER" || -z "$REGION" ]]; then
     echo "Usage: gcleanips <name-filter> <region>"
-    echo "Example: gcleanips polaris us-central1"
+    echo "Example: gcleanips lab us-central1"
     return 1
   fi
 

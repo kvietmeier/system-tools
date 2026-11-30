@@ -19,7 +19,7 @@
     {
       "Name": "Lima vcdev-env",
       "Guid": "lima-vcdev-env",
-      "Tags": ["Lima", "lab", "durable", "vastcloud-dev"],
+      "Tags": ["Lima", "lab", "durable", "cloud-dev"],
       "Dynamic Profile Parent Name": "Default",
       "Custom Command": "Yes",
       "Command": "/bin/bash -lc 'limactl start -y --log-level=error vcdev-env >/dev/null 2>&1; exec limactl shell vcdev-env'"

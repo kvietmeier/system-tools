@@ -101,7 +101,7 @@ export ENV_TAG
 if grep -qi microsoft /proc/version 2>/dev/null; then
 
     for win_path in \
-        "/mnt/c/Users/karl.vietmeier/AppData/Local/Google/Cloud SDK/google-cloud-sdk/bin" \
+        "/mnt/c/Users/${USER}/AppData/Local/Google/Cloud SDK/google-cloud-sdk/bin" \
         "/mnt/c/Program Files (x86)/Google/Cloud SDK/google-cloud-sdk/bin" \
         "/mnt/c/Program Files/Google/Google Apps Sync/"; do
 

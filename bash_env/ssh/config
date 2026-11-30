@@ -21,7 +21,7 @@ Host ghost
     PasswordAuthentication no
 
 ###=====================================================================================###
-#        Git forges (GitHub personal + VAST GitLab)
+#        Git forges (GitHub personal + corporate GitLab placeholder)
 #        Prefer ssh-agent (Lima: ssh.forwardAgent: true). IdentityFile is fallback.
 ###=====================================================================================###
 Host github.com
@@ -30,14 +30,8 @@ Host github.com
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
 
-Host git.vastdata.com
-    HostName git.vastdata.com
-    User git
-    IdentityFile ~/.ssh/ed25519_gitlab
-    IdentitiesOnly yes
-
 ###=====================================================================================###
-#        Git Forge Alias (legacy placeholder — prefer Host git.vastdata.com above)
+#        Corporate GitLab (placeholder host — replace with your forge)
 ###=====================================================================================###
 Host git.example.com
     HostName git.example.com

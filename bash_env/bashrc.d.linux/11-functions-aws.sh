@@ -52,8 +52,8 @@ aws_sso_login() {
 }
 
 # Convenience aliases for specific AWS SSO profiles (customize as needed)
-aws_rnd() { aws_sso_login VastData_RnD-Admin; }
-aws_poc() { aws_sso_login AWS-POC-VOC-Admin; }
+aws_rnd() { aws_sso_login lab-rnd-admin; }
+aws_poc() { aws_sso_login lab-poc-admin; }
 
 ###--- Check AWS SSO Login Status for Current Profile
 aws_sso_status() {
@@ -154,8 +154,8 @@ if command -v aws >/dev/null 2>&1; then
    alias awstatus=aws_sso_status
    
    # Convenience aliases for specific AWS SSO profiles (customize as needed)
-   alias awsrnd='aws_sso_login VastData_RnD-Admin'
-   alias awspoc='aws_sso_login AWS-POC-VOC-Admin'
+   alias awsrnd='aws_sso_login lab-rnd-admin'
+   alias awspoc='aws_sso_login lab-poc-admin'
 fi
 
 

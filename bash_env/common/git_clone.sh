@@ -52,13 +52,13 @@ clone_repos_from_file() {
         fi
 
         # 3. Determine Target Location based on Hosting Platform
-        if [[ "$repo_url" == *"gitlab"* ]] || [[ "$repo_url" == *"vastdata"* ]]; then
+        if [[ "$repo_url" == *"gitlab"* ]] || [[ "$repo_url" == *"git.example.com"* ]]; then
             TARGET_ROOT="$WORK_DIR"
-            IDENTITY_EMAIL="karl.vietmeier@vastdata.com"
+            IDENTITY_EMAIL="${GIT_WORK_EMAIL:-you@company.example.com}"
             CONTEXT="[WORK]"
         else
             TARGET_ROOT="$PERSONAL_DIR"
-            IDENTITY_EMAIL="karlv@storagenet.org"
+            IDENTITY_EMAIL="${GIT_PERSONAL_EMAIL:-you@example.com}"
             CONTEXT="[PERSONAL]"
         fi
 

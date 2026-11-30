@@ -15,6 +15,8 @@ Personal Bash environment for WSL, Linux, and macOS (Apple Silicon) DevOps works
   user@host [Local] :~$
   ```
 
+**Private env file:** copy `common/bash_environment.example` → `~/.bash_environment.sh` and fill locally. The real file is gitignored. Do **not** run a blind `./update_repo.sh --all` into public GitHub — it skips `05-vastcloud-functions.sh`, but live `~/.bashrc.d` can still contain Polaris sync / org SSO names that need a manual scrub.
+
 **Which installer?** These scripts are not interchangeable. Full chooser (bench VM vs Lima comfort vs cloud CLIs vs laptop dotfiles): [root README → Which bootstrap?](../README.md#which-bootstrap).
 
 | Want | Use |

@@ -68,8 +68,28 @@ TARGET_BASHRC_D="$REPO_DIR/$PLATFORM_DIR"
 echo "🔄 Syncing ~/.bashrc.d -> $TARGET_BASHRC_D/"
 rm -rf "$TARGET_BASHRC_D"
 mkdir -p "$TARGET_BASHRC_D"
-cp -R "$HOME/.bashrc.d/." "$TARGET_BASHRC_D/"
+
+# Skip internal-only modules (keep private; do not publish to public GitHub)
+SKIP_BASHRC_D_FILES=(
+    "05-vastcloud-functions.sh"
+)
+
+shopt -s nullglob
+for src in "$HOME/.bashrc.d/"*; do
+    base="$(basename "$src")"
+    skip=0
+    for s in "${SKIP_BASHRC_D_FILES[@]}"; do
+        [[ "$base" == "$s" ]] && skip=1 && break
+    done
+    if [[ $skip -eq 1 ]]; then
+        echo "  ⏭  Skipping internal module: $base"
+        continue
+    fi
+    cp -R "$src" "$TARGET_BASHRC_D/"
+done
+shopt -u nullglob
 echo "  ✅ bashrc.d sync complete ($PLATFORM_DIR)"
+echo "  ⚠  Review diffs before commit: strip Polaris/vastcloud sync, real SSO profiles, lab IPs."
 
 if [ "$SYNC_ALL" -eq 0 ]; then
     echo "Done (bashrc.d only). Use --all to also sync common/dotfiles."
@@ -99,10 +119,16 @@ for file in "${FILES[@]}"; do
     fi
 done
 
-# Scrub secrets from ~/.bash_environment.sh
+# Scrub secrets / lab hosts from ~/.bash_environment.sh
+# Prefer the committed common/bash_environment template for publish; this is a
+# last-resort sanitize if you insist on regenerating from the private file.
 SENSITIVE_VARS_LIST=(
     "VMS_USER"
     "VMS_PASSWORD"
+    "VMS_HOST"
+    "VMS_ADDRESS"
+    "VMS_TOKEN"
+    "VAST_[A-Z_]+"
     "GOOGLE_APPLICATION_CREDENTIALS"
     "GCP_DEFAULT_PROJECT"
     "GCP_SA_EMAIL"
@@ -110,20 +136,35 @@ SENSITIVE_VARS_LIST=(
     "AZURE_[A-Z_]+"
     "AWS_[A-Z_]+"
     "POLARIS_[A-Z_]+"
+    "VASTC_[A-Z_]+"
     "VASTDATA_[A-Z_]+"
     "TF_VAR_[A-Z_]+"
 )
 SENSITIVE_PATTERN=$(IFS='|'; echo "${SENSITIVE_VARS_LIST[*]}")
 
+sanitize_bash_environment() {
+    local src="$1"
+    local dest="$2"
+    echo "  🔒 Sanitizing $src -> $dest"
+    # Blank sensitive exports; neutralize set_var* / _vast_apply helpers for public trees
+    sed -E \
+        -e "s/^(export ($SENSITIVE_PATTERN))=.*/\1=/" \
+        -e 's/^(set_var[A-Za-z0-9_]*)\(\).*/# \1() { :; }  # scrubbed — keep private/' \
+        -e 's/^(_vast_apply)\(\).*/# \1() { :; }  # scrubbed — keep private/' \
+        -e 's/\b(10\.[0-9]+\.[0-9]+\.[0-9]+)\b/192.168.1.100/g' \
+        "$src" > "$dest"
+}
+
+# Publishable name is *.example (bash_environment itself is gitignored)
+EXAMPLE_ENV="$COMMON_DIR/bash_environment.example"
 if [ -f "$HOME/.bash_environment.sh" ]; then
-    echo "  🔒 Sanitizing ~/.bash_environment.sh -> common/bash_environment"
-    sed -E "s/^(export ($SENSITIVE_PATTERN))=.*/\1=/" \
-        "$HOME/.bash_environment.sh" > "$COMMON_DIR/bash_environment"
+    sanitize_bash_environment "$HOME/.bash_environment.sh" "$EXAMPLE_ENV"
 elif [ -f "$HOME/.bash_environment" ]; then
-    echo "  🔒 Sanitizing ~/.bash_environment -> common/bash_environment"
-    sed -E "s/^(export ($SENSITIVE_PATTERN))=.*/\1=/" \
-        "$HOME/.bash_environment" > "$COMMON_DIR/bash_environment"
+    sanitize_bash_environment "$HOME/.bash_environment" "$EXAMPLE_ENV"
+else
+    echo "  (no ~/.bash_environment.sh — leaving $EXAMPLE_ENV unchanged)"
 fi
+echo "  ⚠  Prefer hand-maintained bash_environment.example placeholders over a live dump."
 
 # Scrub git user identity
 if [ -f "$HOME/.gitconfig" ]; then

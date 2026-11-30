@@ -86,7 +86,11 @@ load_aliases() {
     alias edge_isol="test_workspace_edge"
     alias vivaldi_isol="test_workspace_vivaldi"
 
- 
+    # --- Lima Docker (Docker Desktop alternative via limactl template://docker)
+    # Usage: lima-docker  |  lima-docker-stop
+    alias lima-docker='limactl start docker && { docker context inspect lima-docker >/dev/null 2>&1 || docker context create lima-docker --docker "host=unix://${HOME}/.lima/docker/sock/docker.sock"; } && docker context use lima-docker && echo "Docker context: lima-docker ($(limactl list docker --format "{{.Status}}"))"'
+    alias lima-docker-stop='limactl stop docker && docker context use default 2>/dev/null; echo "Lima docker stopped; context: $(docker context show 2>/dev/null || echo default)"'
+
     # --- Include user-defined aliases if present
     [ -f "${HOME}/.bash_aliases" ] && . "${HOME}/.bash_aliases"
 }

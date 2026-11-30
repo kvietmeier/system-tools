@@ -333,14 +333,16 @@ _smart_build "https://github.com/axboe/fio.git" "fio" "./configure && make -j$(n
 _smart_build "https://github.com/esnet/iperf.git" "iperf" "./configure && make -j$(nproc) && make install && echo '/usr/local/lib' > /etc/ld.so.conf.d/iperf.conf && ldconfig"
 _smart_build "https://github.com/mellanox/sockperf" "sockperf" "./autogen.sh && ./configure && make -j$(nproc) && make install"
 
-# Elbencho (Rocky 9: OpenSSL env + rpm packaging; arch-aware RPM path)
+# Elbencho (Rocky/RHEL: S3 via AWS CRT avoids broken FindOpenSSL "/include"; arch-aware RPM)
+# OPENSSL_LIBRARIES=/usr/lib64 is invalid and made OpenSSL::Crypto use INTERFACE path "/include".
 EL_RPM_ARCH="$(uname -m)"
 if [ -f /etc/redhat-release ]; then
-    EL_CMD="export OPENSSL_ROOT_DIR=/usr OPENSSL_LIBRARIES=/usr/lib64 OPENSSL_INCLUDE_DIR=/usr/include && \
-            make S3_SUPPORT=1 -j\$(nproc) && \
+    EL_CMD="if [[ ! -f /usr/include/openssl/ssl.h ]]; then echo 'openssl-devel missing' >&2; exit 1; fi; \
+            unset OPENSSL_LIBRARIES OPENSSL_ROOT_DIR OPENSSL_INCLUDE_DIR OPENSSL_CRYPTO_LIBRARY OPENSSL_SSL_LIBRARY; \
+            make S3_SUPPORT=1 S3_AWSCRT=1 -j\$(nproc) && \
             make rpm && dnf install -y ./packaging/RPMS/${EL_RPM_ARCH}/elbencho*.rpm"
 else
-    EL_CMD="make S3_SUPPORT=1 -j\$(nproc) && make install"
+    EL_CMD="make S3_SUPPORT=1 S3_AWSCRT=1 -j\$(nproc) && make install"
 fi
 _smart_build "https://github.com/breuner/elbencho.git" "elbencho" "$EL_CMD"
 
