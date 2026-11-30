@@ -56,12 +56,16 @@ export TFAZ="${TFDIR}/azure/"
 export GCLOUD_CMD="/usr/bin/gcloud"
 
 ###===============================================================================================###
-### Environment Tag: WSL / Cloud / Local
+### Environment Tag: WSL / Cloud / ProxVM / Local
 ###===============================================================================================###
 ENV_TAG=""
 
+# Explicit marker from bootstrap (--proxmox / QEMU guest setup)
+if [[ -r /etc/lab-env-tag ]]; then
+    ENV_TAG=" [$(tr -d '[:space:]' </etc/lab-env-tag)] "
+
 # WSL detection
-if [[ -n "$WSL_DISTRO_NAME" ]]; then
+elif [[ -n "$WSL_DISTRO_NAME" ]]; then
     ENV_TAG=" [WSL] "
 
 # Cloud VM detection by product_name
@@ -71,6 +75,20 @@ elif [[ -r /sys/class/dmi/id/product_name ]]; then
         "Virtual Machine")        ENV_TAG=" [Azure] " ;;
         "Google Compute Engine")  ENV_TAG=" [GCP] " ;;
         "HVM domU")               ENV_TAG=" [AWS] " ;;
+    esac
+fi
+
+# Proxmox / other KVM: DMI usually only says QEMU (not "Proxmox")
+if [[ -z "$ENV_TAG" ]]; then
+    if command -v systemd-detect-virt >/dev/null 2>&1; then
+        case "$(systemd-detect-virt 2>/dev/null || true)" in
+            qemu|kvm) ENV_TAG=" [ProxVM] " ;;
+        esac
+    fi
+fi
+if [[ -z "$ENV_TAG" && -r /sys/class/dmi/id/sys_vendor ]]; then
+    case "$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null)" in
+        *[Qq][Ee][Mm][Uu]*) ENV_TAG=" [ProxVM] " ;;
     esac
 fi
 

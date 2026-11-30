@@ -67,10 +67,15 @@ bind 'set bell-style none' 2>/dev/null || true
 ###-----------------------------------------------------------------------------###
 ### Cloud / environment tag
 ###-----------------------------------------------------------------------------###
-# Prefer explicit ENV_TAG, then Lima instance name, then DMI / vendor.
+# Prefer explicit ENV_TAG, then /etc/lab-env-tag, Lima, DMI / vendor, QEMU→ProxVM.
 detect_cloud() {
     if [[ -n "${ENV_TAG:-}" ]]; then
         echo "${ENV_TAG}"
+        return
+    fi
+
+    if [[ -r /etc/lab-env-tag ]]; then
+        tr -d '[:space:]' </etc/lab-env-tag
         return
     fi
 
@@ -105,6 +110,13 @@ detect_cloud() {
             *Microsoft*) echo "Azure"; return ;;
             *Amazon*)    echo "AWS"; return ;;
             *VMware*)    echo "LAB"; return ;;
+            *[Qq][Ee][Mm][Uu]*) echo "ProxVM"; return ;;
+        esac
+    fi
+
+    if command -v systemd-detect-virt >/dev/null 2>&1; then
+        case "$(systemd-detect-virt 2>/dev/null || true)" in
+            qemu|kvm) echo "ProxVM"; return ;;
         esac
     fi
 
