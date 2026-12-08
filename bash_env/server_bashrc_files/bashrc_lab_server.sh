@@ -134,7 +134,9 @@ if [[ -x /usr/bin/dircolors ]]; then
     if [[ -r "${HOME}/.dircolors" ]]; then
         eval "$(dircolors -b "${HOME}/.dircolors")"
     else
+        # Stock defaults: ow/tw = blue-on-lime (unreadable). Keep full DB, override a few keys.
         eval "$(dircolors -b)"
+        export LS_COLORS="${LS_COLORS}:di=01;36:ln=01;36:ow=01;31:tw=01;31:st=01;33"
     fi
 fi
 
