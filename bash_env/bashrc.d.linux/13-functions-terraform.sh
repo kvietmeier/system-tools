@@ -125,7 +125,6 @@ if command -v terraform >/dev/null 2>&1; then
     alias cluster03="cd ${VASTGCP}/cluster03"
 
     # Optional VoC scripts
-    alias install_vast01="${HOME}/bin/vast.voc.install.py"
     alias pgpsecrets="${HOME}/Terraform/scripts/vast.extracts3secret.sh"
     alias vmsstat="${HOME}/bin/vms.status.py"
 fi
