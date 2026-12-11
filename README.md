@@ -116,6 +116,7 @@ fi
 * Homebrew paths (`/opt/homebrew`) and GNU `coreutils` (`gls`, `gdircolors`)
 * Environment tag: macOS `[Local]` or AWS/GCP/Azure VM
 * `myip` / `get_my_ip` — public IP via ipinfo.io → `$MYIP`
+* `cato_ip` — prints Cato VPN IP only (`10.241…`)
 
 ### Session & terminal logging
 

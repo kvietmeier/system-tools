@@ -75,8 +75,9 @@ load_aliases() {
     alias df='df -kh'
     alias du='du -h'
 
-    # Utilities for getting public IP
+    # Utilities for getting public IP / Cato VPN IP
     alias myip=get_my_ip
+    alias cato_ip="ifconfig | awk '/inet 10\\.241/ {print \$2; exit}'"
 
     # Browser Functions
     alias pedge="personal_edge_workspace"
